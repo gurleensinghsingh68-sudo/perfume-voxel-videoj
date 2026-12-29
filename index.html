@@ -32,6 +32,17 @@ function makePerson(isGirl){
  for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.43,1.48,0);g.add(arm);cube(arm,0,-.28,0,.22,.62,.24,outfit);cube(arm,0,-.62,.015,.2,.18,.22,colors.skin);arms.push(arm)}
  if(isGirl){cube(g,-.39,2.13,-.02,.12,.34,.12,colors.hair);cube(g,.39,2.13,-.02,.12,.34,.12,colors.hair);cube(g,-.48,2.3,-.03,.3,.16,.1,0xff80b8);cube(g,.48,2.3,-.03,.3,.16,.1,0xff80b8)}
  else{cube(g,0,1.24,.23,.1,.4,.06,colors.white);cube(g,.27,1.2,.23,.08,.08,.05,0xffffff)}
+ // Extra voxel styling: brows, blush, outfit seams and accessories
+ cube(g,-.13,2.08,.315,.12,.035,.035,colors.hair);cube(g,.13,2.08,.315,.12,.035,.035,colors.hair);
+ if(isGirl){
+   cube(g,-.23,1.86,.305,.09,.07,.025,0xf39bb7);cube(g,.23,1.86,.305,.09,.07,.025,0xf39bb7);
+   cube(g,0,1.58,.225,.42,.08,.045,0xffd5e6);
+   cube(g,-.48,2.43,-.02,.22,.1,.12,0xffd4e7);
+ }else{
+   cube(g,-.19,1.72,.23,.13,.28,.07,0x343849);cube(g,.19,1.72,.23,.13,.28,.07,0x343849);
+   cube(g,0,1.47,.235,.09,.09,.045,0xc7a7a0);
+   cube(g,-.12,1.35,.235,.045,.045,.035,0xd8bd87);cube(g,.12,1.35,.235,.045,.045,.035,0xd8bd87);
+ }
  g.userData.isGirl=isGirl;g.userData.arms=arms;return g;
 }
 function clearWorld(){for(const o of world){scene.remove(o)}world=[];particles=[]}
